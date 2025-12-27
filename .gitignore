@@ -1,0 +1,58 @@
+# Compiled files
+*.class
+*.exe
+*.out
+*.pdb
+
+# Build artifacts
+solutions/solution_c.exe
+solutions/solution_rs.exe
+solutions/solution
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Rust
+target/
+Cargo.lock
+
+# Go
+*.test
+*.prof
+
+# Java
+*.jar
+*.war
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Backup files
+*.backup
+*.bak
