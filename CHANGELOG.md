@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.0.0] - 2025-12-30
+
+### Added
+
+- Part 2 solutions in all 12 languages (zero crossing during rotations)
+- Part 2 documentation (docs/day-1-secret-enterance-part-two.md)
+- New script: run-quick-part2.ps1 for automated Part 2 testing
+- Execution timing for each language in both quick-run scripts
+- Total script execution time display
+- Enhanced error detection using $LASTEXITCODE
+- Unix line ending support for Bash scripts (WSL compatibility)
+
+### Changed
+
+- Updated README.md with Part 2 information and improved structure
+- Improved answer display in both run-quick scripts (cleaner output)
+- Changed status indicators from ▶ to >> for better compatibility
+- Updated quick-run scripts to use [OK]/[FAIL] status codes
+- Enhanced final answer display (no redundant labels)
+
+### Fixed
+
+- PowerShell script detection issues
+- Bash script line ending problems (CRLF → LF conversion)
+- Input file line endings for Bash compatibility
+- String truncation in Group-Object operations
+- Background color display truncation issues
+
 ## [1.1.0] - 2025-12-27
 
 ### Changed

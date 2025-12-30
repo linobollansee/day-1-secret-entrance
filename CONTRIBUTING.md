@@ -6,30 +6,43 @@ Thank you for your interest in contributing! This guide will help you add new la
 
 ### Steps
 
-1. **Create your solution file** in the `solutions/` directory
-   - Name it `solution.<extension>` (e.g., `solution.scala`, `solution.lua`)
-2. **Implement the algorithm**
+1. **Create your solution files** in the `solutions/` directory
+   - Part 1: `solution.<extension>` (e.g., `solution.scala`, `solution.lua`)
+   - Part 2: `solution_part2.<extension>` (e.g., `solution_part2.scala`)
+2. **Implement the algorithms**
+
+   **Part 1:**
 
    - Read input from `../data/input.txt` (relative to solutions directory)
    - Start at position 50 with counter 0
    - Process each rotation instruction (format: "L 20" or "R 15")
    - Update position using modulo 100 for circular wrapping
-   - Count each time position equals 0
+   - Count each time position equals 0 at the end of rotation
    - Print only the final count
+   - Expected answer: **1034**
 
-3. **Test your solution**
+   **Part 2:**
 
-   - Verify it produces the correct answer with `data/input.txt`
-   - Test with `data/example.txt` if available
+   - Same input file
+   - Count zero crossings **during** rotations, not just at the end
+   - Track each position crossed during rotation
+   - Handle circular wrapping (e.g., from 5 to 95 crosses 0)
+   - Print format: "Password (Part 2): <number>"
+   - Expected answer: **6166**
+
+3. **Test your solutions**
+
+   - Verify Part 1 produces 1034 with `data/input.txt`
+   - Verify Part 2 produces 6166 with `data/input.txt`
    - Compare output with existing solutions
 
 4. **Update documentation**
    - Add your language to the table in README.md
    - Create an installation script if needed (see below)
 
-### Solution Template
+### Solution Templates
 
-Your solution should follow this logic:
+**Part 1:**
 
 ```pseudocode
 position = 50
@@ -48,6 +61,28 @@ for each line in input:
 print count
 ```
 
+**Part 2:**
+
+```pseudocode
+position = 50
+count = 0
+
+for each line in input:
+    parse direction and distance
+    old_position = position
+
+    if direction == 'L':
+        new_position = (position - distance) mod 100
+    else:  # 'R'
+        new_position = (position + distance) mod 100
+
+    # Count zeros crossed during rotation
+    count += count_zero_crossings(old_position, new_position, distance, direction)
+    position = new_position
+
+print "Password (Part 2):", count
+```
+
 ### Code Guidelines
 
 - **Simplicity**: Prefer clear, readable code over cleverness
@@ -55,7 +90,9 @@ print count
 - **Minimal**: Avoid unnecessary dependencies
 - **Standalone**: Solution should run with just the language's standard library
 - **Comments**: Add brief comments for non-obvious logic
-- **Output**: Print only the answer (a single integer)
+- **Output**:
+  - Part 1: Print only the answer (a single integer: 1034)
+  - Part 2: Print "Password (Part 2): 6166"
 
 ## Adding Installation Scripts
 
@@ -145,26 +182,28 @@ if (Test-Command "<language-command>") {
 
 ## Testing Workflow
 
-1. Place your solution in `solutions/`
-2. Test it manually:
+1. Place your solutions in `solutions/`
+2. Test them manually:
    ```bash
    cd solutions
-   <your-language-command> solution.<ext>
+   <your-language-command> solution.<ext>         # Should output: 1034
+   <your-language-command> solution_part2.<ext>   # Should output: Password (Part 2): 6166
    ```
-3. Verify the output matches other solutions
-4. Run the verification script:
-   ```bash
-   cd test
-   python verify.py
+3. Verify the output matches expected answers
+4. Run automated tests:
+   ```powershell
+   .\scripts\run-quick.ps1        # Tests Part 1
+   .\scripts\run-quick-part2.ps1  # Tests Part 2
    ```
 
 ## Common Pitfalls
 
 - **Wrong working directory**: Solutions must read `../data/input.txt` relative to `solutions/` directory
-- **Extra output**: Print only the answer, nothing else
-- **Line endings**: Handle both Unix (`\n`) and Windows (`\r\n`) line endings
+- **Extra output**: Part 1 prints only the number, Part 2 prints "Password (Part 2): <number>"
+- **Line endings**: Handle both Unix (`\n`) and Windows (`\r\n`) line endings - especially important for Bash
 - **Modulo edge cases**: Ensure negative modulo works correctly (e.g., Python vs C)
-- **Off-by-one errors**: Start at position 50, check for 0 after each rotation
+- **Off-by-one errors**: Start at position 50, positions are 0-99
+- **Part 2 crossing logic**: Don't forget to handle circular wrapping when counting crossings
 
 ## Improving Existing Solutions
 

@@ -4,26 +4,34 @@ A polyglot programming challenge with solutions in 12+ programming languages.
 
 ## Overview
 
-This repository contains multiple implementations of a circular dial simulation puzzle. Each solution reads rotation instructions and counts how many times a dial (positions 0-99) lands on position 0.
+This repository contains multiple implementations of a circular dial simulation puzzle in two parts:
 
-**See the full challenge description:** [docs/day-1-secret-enterance.md](docs/day-1-secret-enterance.md)
+- **Part 1**: Count how many times a dial (positions 0-99) lands on position 0 after all rotations
+- **Part 2**: Count how many times the dial crosses through position 0 during rotations (not just at the end)
+
+Each solution reads rotation instructions and performs the circular dial calculations.
+
+**See the full challenge descriptions:**
+
+- Part 1: [docs/day-1-secret-enterance.md](docs/day-1-secret-enterance.md)
+- Part 2: [docs/day-1-secret-enterance-part-two.md](docs/day-1-secret-enterance-part-two.md)
 
 ## Solutions
 
-| Language   | File            | Command                                  |
-| ---------- | --------------- | ---------------------------------------- |
-| Python     | `solution.py`   | `python solution.py`                     |
-| JavaScript | `solution.js`   | `node solution.js`                       |
-| Ruby       | `solution.rb`   | `ruby solution.rb`                       |
-| Java       | `solution.java` | `javac solution.java && java solution`   |
-| Go         | `solution.go`   | `go run solution.go`                     |
-| C          | `solution.c`    | `gcc solution.c -o solution && solution` |
-| Rust       | `solution.rs`   | `rustc solution.rs && solution`          |
-| PHP        | `solution.php`  | `php solution.php`                       |
-| Perl       | `solution.pl`   | `perl solution.pl`                       |
-| Bash       | `solution.sh`   | `bash solution.sh`                       |
-| PowerShell | `solution.ps1`  | `powershell solution.ps1`                |
-| Batch      | `solution.bat`  | `solution.bat`                           |
+| Language   | Part 1 File     | Part 2 File           | Command Examples                         |
+| ---------- | --------------- | --------------------- | ---------------------------------------- |
+| Python     | `solution.py`   | `solution_part2.py`   | `python solution.py`                     |
+| JavaScript | `solution.js`   | `solution_part2.js`   | `node solution.js`                       |
+| Ruby       | `solution.rb`   | `solution_part2.rb`   | `ruby solution.rb`                       |
+| Java       | `solution.java` | `solution_part2.java` | `javac solution.java && java solution`   |
+| Go         | `solution.go`   | `solution_part2.go`   | `go run solution.go`                     |
+| C          | `solution.c`    | `solution_part2.c`    | `gcc solution.c -o solution && solution` |
+| Rust       | `solution.rs`   | `solution_part2.rs`   | `rustc solution.rs && solution`          |
+| PHP        | `solution.php`  | `solution_part2.php`  | `php solution.php`                       |
+| Perl       | `solution.pl`   | `solution_part2.pl`   | `perl solution.pl`                       |
+| Bash       | `solution.sh`   | `solution_part2.sh`   | `bash solution.sh`                       |
+| PowerShell | `solution.ps1`  | `solution_part2.ps1`  | `powershell solution.ps1`                |
+| Batch      | `solution.bat`  | `solution_part2.bat`  | `solution.bat`                           |
 
 All solutions are located in the `solutions/` directory.
 
@@ -34,18 +42,29 @@ All solutions are located in the `solutions/` directory.
 Run all available solutions automatically:
 
 ```powershell
-# Install missing languages and run all solutions
-.\scripts\run-all.ps1
-
-# Run solutions with already-installed languages only
+# Run Part 1 solutions (already-installed languages only)
 .\scripts\run-quick.ps1
+
+# Run Part 2 solutions (already-installed languages only)
+.\scripts\run-quick-part2.ps1
+
+# Install missing languages and run all Part 1 solutions
+.\scripts\run-all.ps1
 ```
+
+Both quick-run scripts display:
+
+- Individual execution times for each language
+- Summary table with all results
+- Final answer verification
+- Total execution time
 
 ### Manual Execution
 
 ```bash
 cd solutions
-python solution.py   # or any other solution
+python solution.py        # Part 1
+python solution_part2.py  # Part 2
 ```
 
 All solutions read from `../data/input.txt` and output the answer to stdout.
@@ -105,23 +124,18 @@ day-1-secret-entrance/
 │   ├── input.txt          # Puzzle input
 │   └── example.txt        # Sample input for testing
 ├── docs/
-│   └── day-1-secret-enterance.md  # Challenge description
+│   ├── day-1-secret-enterance.md          # Part 1 challenge
+│   └── day-1-secret-enterance-part-two.md # Part 2 challenge
 ├── solutions/
-│   ├── solution.py        # Python implementation
-│   ├── solution.js        # JavaScript implementation
-│   ├── solution.rb        # Ruby implementation
-│   ├── solution.java      # Java implementation
-│   ├── solution.go        # Go implementation
-│   ├── solution.c         # C implementation
-│   ├── solution.rs        # Rust implementation
-│   ├── solution.php       # PHP implementation
-│   ├── solution.pl        # Perl implementation
-│   ├── solution.sh        # Bash implementation
-│   ├── solution.ps1       # PowerShell implementation
-│   └── solution.bat       # Batch implementation
+│   ├── solution.py        # Python Part 1
+│   ├── solution_part2.py  # Python Part 2
+│   ├── solution.js        # JavaScript Part 1
+│   ├── solution_part2.js  # JavaScript Part 2
+│   └── ... (12 languages × 2 parts)
 ├── scripts/
 │   ├── run-all.ps1        # Run all solutions with auto-install
-│   ├── run-quick.ps1      # Run available solutions only
+│   ├── run-quick.ps1      # Run Part 1 solutions (fast)
+│   ├── run-quick-part2.ps1 # Run Part 2 solutions (fast)
 │   └── install-*.ps1      # Language installation scripts
 ├── test/
 │   ├── verify.py          # Solution verification tool
@@ -134,7 +148,9 @@ day-1-secret-entrance/
 
 ## Algorithm
 
-Each solution implements the same core logic:
+### Part 1
+
+Each solution implements this logic:
 
 1. Start with dial at position 50, counter at 0
 2. Read rotation instructions (e.g., "L 20", "R 15")
@@ -143,6 +159,21 @@ Each solution implements the same core logic:
    - Update position: `(position ± distance) mod 100`
    - Increment counter if position equals 0
 4. Output the final counter value
+
+**Answer: 1034**
+
+### Part 2
+
+Enhanced logic that counts zero crossings during rotations:
+
+1. Start with dial at position 50, counter at 0
+2. For each rotation instruction:
+   - Track each step of the rotation from start to end position
+   - Count how many times position 0 is crossed during the rotation
+   - Handle circular wrapping (e.g., moving from 5 to 95 crosses through 0)
+3. Output the total count
+
+**Answer: 6166**
 
 **Key insight:** Modulo arithmetic handles the circular wrapping (0-99).
 
